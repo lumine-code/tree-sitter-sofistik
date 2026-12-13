@@ -1,6 +1,7 @@
 const assert = require("node:assert");
 const path = require("node:path");
 const { test } = require("node:test");
+const { getMetadata } = require("@lumine-code/sofistik-schema");
 const {
   TRACKED_NODE_TYPES,
   collectFailures,
@@ -169,15 +170,7 @@ test("ties the recorded official corpus result to the generated schema provenanc
     officialCorpusSummary.grammarVocabularyDigest,
     provenance.grammarVocabularyDigest,
   );
-  assert.deepStrictEqual(Object.keys(officialCorpusSummary.releases), [
-    "2018",
-    "2020",
-    "2022",
-    "2023",
-    "2024",
-    "2025",
-    "2026",
-  ]);
+  assert.deepStrictEqual(Object.keys(officialCorpusSummary.releases), getMetadata().versions);
   for (const [release, summary] of Object.entries(officialCorpusSummary.releases)) {
     assert.strictEqual(
       summary.discovered,

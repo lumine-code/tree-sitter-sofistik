@@ -4,10 +4,10 @@
   "source": {
     "package": "@lumine-code/sofistik-schema",
     "repository": "https://github.com/lumine-code/sofistik-schema",
-    "commit": "51a666c9c02f9fcfb9960572bbdaa1cc7a4a4b45"
+    "commit": "cd1d855093e516c5e1271e38ac7b9b91938a665e"
   },
-  "schemaDigest": "e6e6ad2fd9bf9da99b17e4e0ea4bea8c4089d52028d244c1584c7a445e18434a",
-  "grammarVocabularyDigest": "d77106a81beb9718078898bdae9802921670b05a5b26ef8629342c93af90650c",
+  "schemaDigest": "2a22da6c404f5a01484bb5dd173a57bb6135ff7521a8e5f71f7c14792e3d9664",
+  "grammarVocabularyDigest": "0b3163e57fe9219e2ccebddecbd307da942a8cf898a72ec4b69c8fbd4771c830",
   "releases": {
     "2018": {
       "discovered": 1295,
@@ -377,8 +377,8 @@
       "failureFingerprints": []
     },
     "2026": {
-      "discovered": 1392,
-      "parsed": 1391,
+      "discovered": 1394,
+      "parsed": 1393,
       "skipped": {
         "nul": 1,
         "invalidUtf8": 0
@@ -395,22 +395,77 @@
       "errorNodes": 0,
       "nodeCounts": {
         "cdb_statement": 653,
-        "command": 259907,
+        "command": 260119,
         "formatted_value": 3276,
-        "hash_variable": 113149,
+        "hash_variable": 113279,
         "if_block": 1137,
         "invalid_command": 0,
         "invalid_at_reference": 1,
         "literal_hash": 961,
-        "loop_block": 2043,
-        "number": 1028226,
-        "number_list": 6190,
+        "loop_block": 2047,
+        "number": 1028590,
+        "number_list": 6202,
         "orphan_endloop_record": 6,
         "orphan_endif_record": 4,
         "orphan_text_end": 2,
         "picture_block": 9,
         "punctuated_value": 84,
-        "string": 31127,
+        "string": 31175,
+        "unterminated_double_quoted_string": 2,
+        "unterminated_input_block": 1,
+        "unterminated_single_quoted_string": 5
+      },
+      "invalidCommands": {},
+      "invalidCommandFingerprints": [],
+      "invalidKopf": 0,
+      "classifications": {},
+      "fileClassifications": {
+        "fragmentWithoutProgram": {
+          "files": 0,
+          "errorNodes": 0
+        },
+        "documentWithUnsupportedSyntax": {
+          "files": 0,
+          "errorNodes": 0
+        }
+      },
+      "failureFingerprints": []
+    },
+    "2027": {
+      "discovered": 1371,
+      "parsed": 1370,
+      "skipped": {
+        "nul": 1,
+        "invalidUtf8": 0
+      },
+      "skippedFiles": [
+        {
+          "file": "sofistiklogo.dat",
+          "reason": "nul"
+        }
+      ],
+      "fallbackFiles": [],
+      "fallbackEncodings": ["windows-1252"],
+      "badFiles": 0,
+      "errorNodes": 0,
+      "nodeCounts": {
+        "cdb_statement": 671,
+        "command": 259154,
+        "formatted_value": 3319,
+        "hash_variable": 112922,
+        "if_block": 1125,
+        "invalid_command": 0,
+        "invalid_at_reference": 1,
+        "literal_hash": 962,
+        "loop_block": 2000,
+        "number": 1025369,
+        "number_list": 6143,
+        "orphan_endloop_record": 6,
+        "orphan_endif_record": 4,
+        "orphan_text_end": 2,
+        "picture_block": 9,
+        "punctuated_value": 84,
+        "string": 30988,
         "unterminated_double_quoted_string": 2,
         "unterminated_input_block": 1,
         "unterminated_single_quoted_string": 5

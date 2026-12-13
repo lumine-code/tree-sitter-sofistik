@@ -44,6 +44,24 @@ function isLog(message, event) {
 }
 
 function registerParserRegressions(test, createParser) {
+  test("distinguishes 2026.8 and 2027 commands from their items and values", () => {
+    const parser = createParser();
+    const tree = parser.parse(
+      "+PROG COMPOSITE\nMLAW MODE AUTO\nRREF LCR 1\nEND\n" +
+        "+PROG SLAB\nTASK TYPE DEFL\nSTIF TYPE SEFF\nEND\n" +
+        "+PROG SOFIMSHC\nSPTL NR 1 MNR 2\nEND\n",
+    );
+    try {
+      assert.equal(tree.rootNode.hasError, false);
+      assert.deepEqual(texts(tree, "module_name"), ["COMPOSITE", "SLAB", "SOFIMSHC"]);
+      assert.deepEqual(texts(tree, "command_name"), ["MLAW", "RREF", "TASK", "STIF", "SPTL"]);
+      assert.deepEqual(texts(tree, "item_name"), ["MODE", "LCR", "TYPE", "TYPE", "NR", "MNR"]);
+      assert.deepEqual(texts(tree, "bare_value"), ["AUTO", "DEFL", "SEFF"]);
+    } finally {
+      release(tree, parser);
+    }
+  });
+
   test("keeps explicit values which share an item name in the preceding item sequence", () => {
     const parser = createParser();
     try {
