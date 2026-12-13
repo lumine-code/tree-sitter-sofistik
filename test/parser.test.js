@@ -3,6 +3,7 @@ const { performance } = require("node:perf_hooks");
 const { test } = require("node:test");
 const Parser = require("tree-sitter");
 const SOFiSTiK = require("..");
+const { measurePair } = require("./measure-pair");
 
 function parse(source) {
   const parser = new Parser();
@@ -1644,7 +1645,7 @@ test("keeps unknown text neutral around every APPLY and SYS sigil", () => {
   }
 });
 
-test("scales linearly when parenthesized expression depth doubles", { timeout: 10000 }, () => {
+test("scales linearly when parenthesized expression depth doubles", { timeout: 10000 }, (t) => {
   const makeSource = (depth) =>
     `+PROG AQUA\nHEAD ${"(".repeat(depth)}#VALUE${")".repeat(depth)}\nEND`;
   const smallDepth = 800;
@@ -1654,26 +1655,18 @@ test("scales linearly when parenthesized expression depth doubles", { timeout: 1
   const parser = new Parser();
   parser.setLanguage(SOFiSTiK);
 
-  const measureMedian = (source) => {
-    const durations = [];
-    for (let round = 0; round < 7; round++) {
-      const started = performance.now();
-      for (let repetition = 0; repetition < 40; repetition++) {
-        assert.strictEqual(parser.parse(source).rootNode.hasError, false);
-      }
-      durations.push((performance.now() - started) / 40);
+  const measureBatch = (source, repetitions) => {
+    const started = performance.now();
+    for (let repetition = 0; repetition < repetitions; repetition++) {
+      assert.strictEqual(parser.parse(source).rootNode.hasError, false);
     }
-    durations.sort((left, right) => left - right);
-    return durations[Math.floor(durations.length / 2)];
+    return performance.now() - started;
   };
-
-  parser.parse(smallSource);
-  parser.parse(largeSource);
-  const smallDuration = measureMedian(smallSource);
-  const largeDuration = measureMedian(largeSource);
+  const nested = measurePair(measureBatch, smallSource, largeSource, 40, 40);
+  t.diagnostic(`Native doubled parenthesis depth: ${nested.ratio.toFixed(2)}x paired median`);
   assert.ok(
-    largeDuration < smallDuration * 3,
-    `nested parse scaled superlinearly: ${smallDuration.toFixed(2)}ms at depth ${smallDepth}, ${largeDuration.toFixed(2)}ms at depth ${largeDepth}`,
+    nested.ratio < 3,
+    `Nested parse scaled superlinearly at depths ${smallDepth} and ${largeDepth} (${nested.ratio.toFixed(2)}x paired median)`,
   );
 
   const tree = parser.parse(largeSource);

@@ -4,6 +4,7 @@ const path = require("node:path");
 const { performance } = require("node:perf_hooks");
 const { before, test } = require("node:test");
 const TreeSitter = require("web-tree-sitter");
+const { measurePair } = require("./measure-pair");
 
 const wasmPath = path.join(__dirname, "..", "tree-sitter-sofistik.wasm");
 const runtimePackagePath = path.join(
@@ -31,11 +32,6 @@ function pointAt(text, index) {
     row: prefix.split("\n").length - 1,
     column: Buffer.byteLength(prefix.slice(lineStart)),
   };
-}
-
-function median(values) {
-  const sorted = [...values].sort((left, right) => left - right);
-  return sorted[Math.floor(sorted.length / 2)];
 }
 
 before(async () => {
@@ -453,41 +449,11 @@ test("keeps Wasm record and parenthesis scaling linear", { timeout: 30000 }, (t)
     }
     return performance.now() - started;
   };
-  const measurePair = (small, large, smallRepetitions, largeRepetitions) => {
-    // Warm both shapes before calibrating. Separate small/large phases can
-    // compare different Wasm tiers or CPU load instead of the input sizes.
-    for (let round = 0; round < 3; round++) {
-      measureBatch(small, smallRepetitions);
-      measureBatch(large, largeRepetitions);
-    }
-    const smallWarm = measureBatch(small, smallRepetitions);
-    const largeWarm = measureBatch(large, largeRepetitions);
-    // Scale both workloads together so each sample spans at least roughly
-    // 40 ms without changing the ratio of input work or the acceptance bound.
-    const multiplier = Math.max(1, Math.ceil(40 / Math.min(smallWarm, largeWarm)));
-    const pairs = [];
-    for (let round = 0; round < 9; round++) {
-      let smallMs, largeMs;
-      if (round % 2 === 0) {
-        smallMs = measureBatch(small, smallRepetitions * multiplier);
-        largeMs = measureBatch(large, largeRepetitions * multiplier);
-      } else {
-        largeMs = measureBatch(large, largeRepetitions * multiplier);
-        smallMs = measureBatch(small, smallRepetitions * multiplier);
-      }
-      pairs.push({ smallMs, largeMs });
-    }
-    return {
-      ratio: median(pairs.map(({ smallMs, largeMs }) => largeMs / smallMs)),
-      smallMs: median(pairs.map(({ smallMs }) => smallMs)),
-      largeMs: median(pairs.map(({ largeMs }) => largeMs)),
-    };
-  };
 
   try {
     const smallRecords = makeRecords(128);
     const largeRecords = makeRecords(2048);
-    const records = measurePair(smallRecords, largeRecords, 16, 1);
+    const records = measurePair(measureBatch, smallRecords, largeRecords, 16, 1);
     t.diagnostic(`Wasm equal-volume record batches: ${records.ratio.toFixed(2)}x paired median`);
     assert.ok(
       records.ratio < 6,
@@ -510,7 +476,7 @@ test("keeps Wasm record and parenthesis scaling linear", { timeout: 30000 }, (t)
         tree.delete();
       }
     }
-    const nested = measurePair(smallNested, largeNested, 32, 32);
+    const nested = measurePair(measureBatch, smallNested, largeNested, 32, 32);
     t.diagnostic(`Wasm doubled parenthesis depth: ${nested.ratio.toFixed(2)}x paired median`);
     assert.ok(
       nested.ratio < 3,
