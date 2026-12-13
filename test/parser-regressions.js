@@ -44,7 +44,7 @@ function isLog(message, event) {
 }
 
 function registerParserRegressions(test, createParser) {
-  test("distinguishes 2026.8 and 2027 commands from their items and values", () => {
+  test("distinguishes 2026 and 2027 commands from their items and values", () => {
     const parser = createParser();
     const tree = parser.parse(
       "+PROG COMPOSITE\nMLAW MODE AUTO\nRREF LCR 1\nEND\n" +
