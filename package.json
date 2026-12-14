@@ -74,6 +74,6 @@
     "test:wasm": "node --test test/wasm.test.js test/wasm-def.test.js test/wasm-regressions.test.js test/wasm-includes.test.js"
   },
   "allowScripts": {
-    "tree-sitter-cli@0.27.2": true
+    "tree-sitter-cli@0.27.3": true
   }
 }
