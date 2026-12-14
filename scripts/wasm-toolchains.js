@@ -6,7 +6,7 @@ const { releaseMetadata, releaseAsset } = require("./github-release");
 
 // Keep these in step with crates/loader/{wasi-sdk,binaryen}-version in the
 // pinned Tree-sitter CLI. Its documented overrides name a root containing bin/.
-const cliVersion = "0.27.2";
+const cliVersion = "0.27.3";
 
 function removeTemporary(directory, parent) {
   if (
