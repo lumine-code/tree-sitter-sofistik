@@ -3,7 +3,7 @@
   "source": {
     "package": "@lumine-code/sofistik-schema",
     "repository": "https://github.com/lumine-code/sofistik-schema",
-    "commit": "3e07a39951ead25fb0d41bad05214df1a1d96f52"
+    "commit": "d08f08d8c56153e2542fdf6a491443432aec5d1a"
   },
   "schemaDigest": "2a22da6c404f5a01484bb5dd173a57bb6135ff7521a8e5f71f7c14792e3d9664",
   "grammarVocabularyDigest": "0b3163e57fe9219e2ccebddecbd307da942a8cf898a72ec4b69c8fbd4771c830"
