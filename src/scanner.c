@@ -54,6 +54,7 @@ enum TokenType {
   MOJIBAKE_BOM,
   ITEM_NAME_BEFORE_ASSIGNMENT,
   TABLE_INDENT,
+  DOLLAR_VARIABLE,
   ERROR_SENTINEL,
 };
 
@@ -454,27 +455,28 @@ static bool scan_hash_token(
 
 enum DollarCandidate {
   DOLLAR_LITERAL,
-  DOLLAR_VARIABLE,
+  DOLLAR_COMPLETE,
   DOLLAR_QUOTE_BOUNDARY,
   DOLLAR_TEXT,
 };
 
-static enum DollarCandidate scan_dollar_variable_candidate(
+// The caller consumed '$'. Keep the whole substitution in one token, even
+// when its name contains further substitutions.
+static enum DollarCandidate scan_after_dollar(
   TSLexer *lexer,
   int32_t quote
 ) {
-  if (lexer->lookahead != '$') {
-    return DOLLAR_LITERAL;
-  }
-  lexer->advance(lexer, false);
   if (lexer->lookahead != '(') {
     return DOLLAR_TEXT;
   }
   lexer->advance(lexer, false);
+  if (lexer->lookahead == ')') {
+    return DOLLAR_LITERAL;
+  }
 
-  bool has_content = false;
+  uint32_t depth = 1;
   while (
-    lexer->lookahead && lexer->lookahead != ')' &&
+    lexer->lookahead &&
     lexer->lookahead != '\r' && lexer->lookahead != '\n'
   ) {
     if (quote && lexer->lookahead == quote) {
@@ -485,18 +487,21 @@ static enum DollarCandidate scan_dollar_variable_candidate(
       if (lexer->lookahead != quote) {
         return DOLLAR_QUOTE_BOUNDARY;
       }
+    } else if (lexer->lookahead == '(') {
+      depth++;
+    } else if (lexer->lookahead == ')' && --depth == 0) {
       lexer->advance(lexer, false);
-      has_content = true;
-      continue;
+      return DOLLAR_COMPLETE;
     }
     lexer->advance(lexer, false);
-    has_content = true;
   }
-  if (!has_content || lexer->lookahead != ')') {
-    return DOLLAR_LITERAL;
-  }
-  lexer->advance(lexer, false);
-  return DOLLAR_VARIABLE;
+  return DOLLAR_LITERAL;
+}
+
+static bool emit_dollar_variable(TSLexer *lexer) {
+  lexer->mark_end(lexer);
+  lexer->result_symbol = DOLLAR_VARIABLE;
+  return true;
 }
 
 static bool remaining_line_needs_record(TSLexer *lexer) {
@@ -514,8 +519,9 @@ static bool remaining_line_needs_record(TSLexer *lexer) {
       return true;
     }
     if (lexer->lookahead == '$') {
-      enum DollarCandidate candidate = scan_dollar_variable_candidate(lexer, 0);
-      if (candidate == DOLLAR_VARIABLE || candidate == DOLLAR_TEXT) {
+      lexer->advance(lexer, false);
+      enum DollarCandidate candidate = scan_after_dollar(lexer, 0);
+      if (candidate == DOLLAR_COMPLETE || candidate == DOLLAR_TEXT) {
         return true;
       }
       // Malformed substitutions remain neutral outside any module. A later
@@ -648,9 +654,10 @@ static bool scan_root_command_fragment(
           break;
         }
       } else {
-        enum DollarCandidate candidate = scan_dollar_variable_candidate(lexer, 0);
-        if (candidate == DOLLAR_VARIABLE) {
-          return false;
+        lexer->advance(lexer, false);
+        enum DollarCandidate candidate = scan_after_dollar(lexer, 0);
+        if (candidate == DOLLAR_COMPLETE) {
+          return emit_dollar_variable(lexer);
         }
         if (!system_command && candidate == DOLLAR_TEXT) {
           consume_line(lexer);
@@ -749,13 +756,14 @@ static bool scan_interpolated_string_content(
         }
         continue;
       }
-      enum DollarCandidate candidate = scan_dollar_variable_candidate(lexer, quote);
+      lexer->advance(lexer, false);
+      enum DollarCandidate candidate = scan_after_dollar(lexer, quote);
       if (candidate == DOLLAR_QUOTE_BOUNDARY) {
         lexer->result_symbol = result_symbol;
         return true;
       }
-      if (candidate == DOLLAR_VARIABLE) {
-        return false;
+      if (candidate == DOLLAR_COMPLETE) {
+        return emit_dollar_variable(lexer);
       }
       has_content = true;
       continue;
@@ -1628,7 +1636,9 @@ static bool scan_dollar(
       lexer->result_symbol = TABLE_ROW_START;
       return true;
     }
-    return false;
+    return valid_symbols[DOLLAR_VARIABLE] &&
+      scan_after_dollar(lexer, 0) == DOLLAR_COMPLETE &&
+      emit_dollar_variable(lexer);
   }
 
   if (lexer->lookahead == '$') {
@@ -1813,7 +1823,8 @@ static bool scan_sequence_generator_start(
       continue;
     }
     if (lexer->lookahead == '$') {
-      if (scan_dollar_variable_candidate(lexer, 0) != DOLLAR_VARIABLE) {
+      lexer->advance(lexer, false);
+      if (scan_after_dollar(lexer, 0) != DOLLAR_COMPLETE) {
         return false;
       }
       in_component = true;
@@ -2062,16 +2073,9 @@ static bool scan_text_fragment(Scanner *scanner, TSLexer *lexer) {
     }
   } else if (marker == '$') {
     if (lexer->lookahead == '(' && !scanner->text_dollar_close_missing) {
-      lexer->advance(lexer, false);
-      bool has_content = false;
-      while (
-        lexer->lookahead && lexer->lookahead != ')' &&
-        lexer->lookahead != '\r' && lexer->lookahead != '\n'
-      ) {
-        lexer->advance(lexer, false);
-        has_content = true;
+      if (scan_after_dollar(lexer, 0) == DOLLAR_COMPLETE) {
+        return emit_dollar_variable(lexer);
       }
-      is_embedded_value = has_content && lexer->lookahead == ')';
       if (lexer->lookahead != ')') {
         scanner->text_dollar_close_missing = true;
       }

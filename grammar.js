@@ -1,5 +1,3 @@
-const DOLLAR_VARIABLE_PATTERN = /\$\([^\r\n)]+\)/;
-
 module.exports = grammar({
   name: "sofistik",
 
@@ -49,6 +47,7 @@ module.exports = grammar({
     $._mojibake_bom,
     $._item_name_before_assignment,
     $._table_indent,
+    $.dollar_variable,
     $._error_sentinel,
   ],
 
@@ -710,8 +709,6 @@ module.exports = grammar({
 
     number: ($) => /[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/,
 
-    dollar_variable: ($) => DOLLAR_VARIABLE_PATTERN,
-
     hash_variable: ($) =>
       seq(field("name", $.hash_variable_name), optional(field("arguments", $.hash_arguments))),
 
@@ -771,14 +768,9 @@ module.exports = grammar({
 });
 
 function quotedString($, quote, contentToken) {
-  // Substitutions can include escaped quotes, but cannot consume the string's
-  // physical closing quote or look for ')' among the following arguments.
-  const dollarPattern = new RegExp(`\\$\\((?:[^\\r\\n)${quote}]|${quote}${quote})+\\)`);
   return seq(
     token(prec(10, quote)),
-    repeat(
-      choice(alias(token.immediate(prec(20, dollarPattern)), $.dollar_variable), contentToken),
-    ),
+    repeat(choice($.dollar_variable, contentToken)),
     token.immediate(prec(10, quote)),
   );
 }

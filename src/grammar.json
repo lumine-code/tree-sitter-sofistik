@@ -4164,20 +4164,8 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "ALIAS",
-                "content": {
-                  "type": "IMMEDIATE_TOKEN",
-                  "content": {
-                    "type": "PREC",
-                    "value": 20,
-                    "content": {
-                      "type": "PATTERN",
-                      "value": "\\$\\((?:[^\\r\\n)']|'')+\\)"
-                    }
-                  }
-                },
-                "named": true,
-                "value": "dollar_variable"
+                "type": "SYMBOL",
+                "name": "dollar_variable"
               },
               {
                 "type": "SYMBOL",
@@ -4219,20 +4207,8 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "ALIAS",
-                "content": {
-                  "type": "IMMEDIATE_TOKEN",
-                  "content": {
-                    "type": "PREC",
-                    "value": 20,
-                    "content": {
-                      "type": "PATTERN",
-                      "value": "\\$\\((?:[^\\r\\n)\"]|\"\")+\\)"
-                    }
-                  }
-                },
-                "named": true,
-                "value": "dollar_variable"
+                "type": "SYMBOL",
+                "name": "dollar_variable"
               },
               {
                 "type": "SYMBOL",
@@ -4281,10 +4257,6 @@
     "number": {
       "type": "PATTERN",
       "value": "[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?"
-    },
-    "dollar_variable": {
-      "type": "PATTERN",
-      "value": "\\$\\([^\\r\\n)]+\\)"
     },
     "hash_variable": {
       "type": "SEQ",
@@ -4698,6 +4670,10 @@
     {
       "type": "SYMBOL",
       "name": "_table_indent"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "dollar_variable"
     },
     {
       "type": "SYMBOL",

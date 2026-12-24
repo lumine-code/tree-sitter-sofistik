@@ -711,6 +711,24 @@ function registerParserRegressions(test, createParser) {
     }
   });
 
+  test("keeps nested substitutions whole and stops at the matching parenthesis", () => {
+    const parser = createParser();
+    const nested = "$(k_A_$(crck))";
+    const deep = "$(prefix_$(a_$(b))_$(c))";
+    const tree = parser.parse(
+      `#define asetxt1 = grp2 'PP' quex ${nested}\n` +
+        `SYS echo ${deep}$(next)\n` +
+        `+PROG AQUA\nHEAD (${nested})\n<TEXT>\n${deep}\n</TEXT>\nEND\n`,
+    );
+    try {
+      assert.equal(tree.rootNode.hasError, false);
+      assert.deepEqual(texts(tree, "dollar_variable"), [nested, deep, "$(next)", nested, deep]);
+      assert.deepEqual(texts(tree, "parenthesized_expression"), [`(${nested})`]);
+    } finally {
+      release(tree, parser);
+    }
+  });
+
   test("preserves quoted substitutions and doubled escapes in both quote styles", () => {
     const parser = createParser();
     try {
@@ -718,6 +736,7 @@ function registerParserRegressions(test, createParser) {
         const other = quote === "'" ? '"' : "'";
         for (const substitution of [
           "$(NAME)",
+          "$(k_A_$(crck))",
           `$(name${quote}${quote}tail)`,
           `$(name${other}tail)`,
         ]) {
