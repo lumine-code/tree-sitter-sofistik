@@ -729,6 +729,51 @@ function registerParserRegressions(test, createParser) {
     }
   });
 
+  test("parses formatted arithmetic in quoted labels and explanatory text", () => {
+    const parser = createParser();
+    const tree = parser.parse(
+      "+PROG SOFIMSHA\nrset 'C#(#i+1)'\n" +
+        'HEAD "A #plain #(R1,9.1)#(SQR(#a(#i+2)*1.5E-3), 8.3) $(unit)"\n' +
+        "TXB #(#2,6.0)\n<TEXT>\n#((#x+4)/2,0.0)\n</TEXT>\nEND\n",
+    );
+    try {
+      assert.equal(tree.rootNode.hasError, false, tree.rootNode.toString());
+      assert.deepEqual(texts(tree, "formatted_value"), [
+        "#(#i+1)",
+        "#(R1,9.1)",
+        "#(SQR(#a(#i+2)*1.5E-3), 8.3)",
+        "#(#2,6.0)",
+        "#((#x+4)/2,0.0)",
+      ]);
+      assert.deepEqual(texts(tree, "hash_variable_name"), ["#i", "#a", "#i", "#2", "#x"]);
+      assert.deepEqual(texts(tree, "hash_arguments"), ["(#i+2)"]);
+      assert.deepEqual(texts(tree, "dollar_variable"), ["$(unit)"]);
+    } finally {
+      release(tree, parser);
+    }
+  });
+
+  test("keeps literal and unfinished hash text within its quotes", () => {
+    const parser = createParser();
+    try {
+      for (const quote of ["'", '"']) {
+        const label = `${quote}#plain #() #(  ) #(cost $10!) #(#) #(#i+1${quote}`;
+        const tree = parser.parse(`+PROG AQUA\nHEAD ${label} outside (2)\nEND\n`);
+        try {
+          assert.equal(tree.rootNode.hasError, false);
+          assert.deepEqual(texts(tree, "string"), [label]);
+          assert.deepEqual(texts(tree, "formatted_value"), []);
+          assert.deepEqual(texts(tree, "hash_variable_name"), []);
+          assert.deepEqual(texts(tree, "bare_value"), ["outside"]);
+        } finally {
+          release(tree);
+        }
+      }
+    } finally {
+      release(parser);
+    }
+  });
+
   test("preserves quoted substitutions and doubled escapes in both quote styles", () => {
     const parser = createParser();
     try {
@@ -804,6 +849,8 @@ function registerParserRegressions(test, createParser) {
       for (const quote of ["'", '"']) {
         const before = `+PROG AQUA\nHEAD ${quote}prefix $(NAME)${quote} outside (1)\nEND\n`;
         const alternatives = [
+          before.replace("$(NAME)", "#(#i+1)"),
+          before.replace("$(NAME)", "#(#a(#i),8.2"),
           before.replace("$(NAME)", "$(NAME"),
           before.replace("$(NAME)", "$("),
           before.replace("$(NAME)", `$(NAME${quote}${quote}tail)`),

@@ -423,6 +423,10 @@
         {
           "type": "dollar_variable",
           "named": true
+        },
+        {
+          "type": "formatted_value",
+          "named": true
         }
       ]
     }
@@ -1997,6 +2001,10 @@
       "types": [
         {
           "type": "dollar_variable",
+          "named": true
+        },
+        {
+          "type": "formatted_value",
           "named": true
         }
       ]

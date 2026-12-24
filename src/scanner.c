@@ -453,25 +453,31 @@ static bool scan_hash_token(
   return true;
 }
 
-enum DollarCandidate {
-  DOLLAR_LITERAL,
-  DOLLAR_COMPLETE,
-  DOLLAR_QUOTE_BOUNDARY,
-  DOLLAR_TEXT,
+enum SubstitutionCandidate {
+  SUBSTITUTION_LITERAL,
+  SUBSTITUTION_COMPLETE,
+  SUBSTITUTION_QUOTE_BOUNDARY,
+  SUBSTITUTION_TEXT,
 };
 
-// The caller consumed '$'. Keep the whole substitution in one token, even
-// when its name contains further substitutions.
-static enum DollarCandidate scan_after_dollar(
+// After '$' or '#', check for a balanced substitution before emitting a
+// dollar variable or letting the grammar parse a formatted value.
+static enum SubstitutionCandidate scan_substitution_candidate(
   TSLexer *lexer,
+  int32_t sigil,
   int32_t quote
 ) {
   if (lexer->lookahead != '(') {
-    return DOLLAR_TEXT;
+    return SUBSTITUTION_TEXT;
   }
   lexer->advance(lexer, false);
+  if (sigil == '#') {
+    while (is_horizontal_space(lexer->lookahead)) {
+      lexer->advance(lexer, false);
+    }
+  }
   if (lexer->lookahead == ')') {
-    return DOLLAR_LITERAL;
+    return SUBSTITUTION_LITERAL;
   }
 
   uint32_t depth = 1;
@@ -479,23 +485,38 @@ static enum DollarCandidate scan_after_dollar(
     lexer->lookahead &&
     lexer->lookahead != '\r' && lexer->lookahead != '\n'
   ) {
+    // A quoted caption can contain punctuation that would start a comment
+    // or a new string if handed to the expression grammar.
+    if (sigil == '#') {
+      if (lexer->lookahead == '!' || lexer->lookahead == '\'' || lexer->lookahead == '"') {
+        return SUBSTITUTION_LITERAL;
+      }
+      if (lexer->lookahead == '#' || lexer->lookahead == '$') {
+        int32_t marker = lexer->lookahead;
+        lexer->advance(lexer, false);
+        if (lexer->lookahead != '(' && (marker == '$' || !is_schema_character(lexer->lookahead))) {
+          return SUBSTITUTION_LITERAL;
+        }
+        continue;
+      }
+    }
     if (quote && lexer->lookahead == quote) {
       // Only a doubled quote belongs to this candidate. Keep a single
       // closing quote outside literal content when the substitution is open.
       lexer->mark_end(lexer);
       lexer->advance(lexer, false);
       if (lexer->lookahead != quote) {
-        return DOLLAR_QUOTE_BOUNDARY;
+        return SUBSTITUTION_QUOTE_BOUNDARY;
       }
     } else if (lexer->lookahead == '(') {
       depth++;
     } else if (lexer->lookahead == ')' && --depth == 0) {
       lexer->advance(lexer, false);
-      return DOLLAR_COMPLETE;
+      return SUBSTITUTION_COMPLETE;
     }
     lexer->advance(lexer, false);
   }
-  return DOLLAR_LITERAL;
+  return SUBSTITUTION_LITERAL;
 }
 
 static bool emit_dollar_variable(TSLexer *lexer) {
@@ -520,8 +541,8 @@ static bool remaining_line_needs_record(TSLexer *lexer) {
     }
     if (lexer->lookahead == '$') {
       lexer->advance(lexer, false);
-      enum DollarCandidate candidate = scan_after_dollar(lexer, 0);
-      if (candidate == DOLLAR_COMPLETE || candidate == DOLLAR_TEXT) {
+      enum SubstitutionCandidate candidate = scan_substitution_candidate(lexer, '$', 0);
+      if (candidate == SUBSTITUTION_COMPLETE || candidate == SUBSTITUTION_TEXT) {
         return true;
       }
       // Malformed substitutions remain neutral outside any module. A later
@@ -655,11 +676,11 @@ static bool scan_root_command_fragment(
         }
       } else {
         lexer->advance(lexer, false);
-        enum DollarCandidate candidate = scan_after_dollar(lexer, 0);
-        if (candidate == DOLLAR_COMPLETE) {
+        enum SubstitutionCandidate candidate = scan_substitution_candidate(lexer, '$', 0);
+        if (candidate == SUBSTITUTION_COMPLETE) {
           return emit_dollar_variable(lexer);
         }
-        if (!system_command && candidate == DOLLAR_TEXT) {
+        if (!system_command && candidate == SUBSTITUTION_TEXT) {
           consume_line(lexer);
           lexer->mark_end(lexer);
           lexer->result_symbol = COMMENT;
@@ -744,7 +765,8 @@ static bool scan_interpolated_string_content(
       return true;
     }
 
-    if (lexer->lookahead == '$') {
+    if (lexer->lookahead == '$' || lexer->lookahead == '#') {
+      int32_t sigil = lexer->lookahead;
       lexer->mark_end(lexer);
       if (has_content) {
         lexer->advance(lexer, false);
@@ -757,12 +779,15 @@ static bool scan_interpolated_string_content(
         continue;
       }
       lexer->advance(lexer, false);
-      enum DollarCandidate candidate = scan_after_dollar(lexer, quote);
-      if (candidate == DOLLAR_QUOTE_BOUNDARY) {
+      enum SubstitutionCandidate candidate = scan_substitution_candidate(lexer, sigil, quote);
+      if (candidate == SUBSTITUTION_QUOTE_BOUNDARY) {
         lexer->result_symbol = result_symbol;
         return true;
       }
-      if (candidate == DOLLAR_COMPLETE) {
+      if (candidate == SUBSTITUTION_COMPLETE) {
+        // Let the grammar parse the expression only after checking that its
+        // matching ')' occurs inside this string.
+        if (sigil == '#') return false;
         return emit_dollar_variable(lexer);
       }
       has_content = true;
@@ -1637,7 +1662,7 @@ static bool scan_dollar(
       return true;
     }
     return valid_symbols[DOLLAR_VARIABLE] &&
-      scan_after_dollar(lexer, 0) == DOLLAR_COMPLETE &&
+      scan_substitution_candidate(lexer, '$', 0) == SUBSTITUTION_COMPLETE &&
       emit_dollar_variable(lexer);
   }
 
@@ -1824,7 +1849,7 @@ static bool scan_sequence_generator_start(
     }
     if (lexer->lookahead == '$') {
       lexer->advance(lexer, false);
-      if (scan_after_dollar(lexer, 0) != DOLLAR_COMPLETE) {
+      if (scan_substitution_candidate(lexer, '$', 0) != SUBSTITUTION_COMPLETE) {
         return false;
       }
       in_component = true;
@@ -2073,7 +2098,7 @@ static bool scan_text_fragment(Scanner *scanner, TSLexer *lexer) {
     }
   } else if (marker == '$') {
     if (lexer->lookahead == '(' && !scanner->text_dollar_close_missing) {
-      if (scan_after_dollar(lexer, 0) == DOLLAR_COMPLETE) {
+      if (scan_substitution_candidate(lexer, '$', 0) == SUBSTITUTION_COMPLETE) {
         return emit_dollar_variable(lexer);
       }
       if (lexer->lookahead != ')') {

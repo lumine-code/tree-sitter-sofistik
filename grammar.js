@@ -770,7 +770,7 @@ module.exports = grammar({
 function quotedString($, quote, contentToken) {
   return seq(
     token(prec(10, quote)),
-    repeat(choice($.dollar_variable, contentToken)),
+    repeat(choice($.dollar_variable, $.formatted_value, contentToken)),
     token.immediate(prec(10, quote)),
   );
 }
