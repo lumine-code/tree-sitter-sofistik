@@ -40,7 +40,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@lumine-code/sofistik-schema": "github:lumine-code/sofistik-schema#d08f08d8c56153e2542fdf6a491443432aec5d1a",
+    "@lumine-code/sofistik-schema": "github:lumine-code/sofistik-schema#6479a435a71b6e58b1ac3c696cdc6107b61ace36",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
