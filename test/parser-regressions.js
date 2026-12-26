@@ -44,6 +44,37 @@ function isLog(message, event) {
 }
 
 function registerParserRegressions(test, createParser) {
+  test("keeps unit groups and unary signs inside their expression operands", () => {
+    const parser = createParser();
+    const unit = "[kN/(m²*K)]";
+    const parts = ["1" + unit, "2" + unit, "3" + unit];
+    const tree = parser.parse(
+      "+PROG TEMPLATE\n" +
+        "LET#v (#x-2.5/-.4+#y*-1.E-3) MAX(1,-2) (3[kN/(m²*K)])\n" +
+        "LET#g (" +
+        parts.join(" ") +
+        ")\nEND\n",
+    );
+    try {
+      assert.equal(tree.rootNode.hasError, false);
+      assert.deepEqual(texts(tree, "expression_number"), [
+        "2.5",
+        "-.4",
+        "-1.E-3",
+        "1",
+        "-2",
+        "3",
+        "1",
+        "2",
+        "3",
+      ]);
+      assert.deepEqual(texts(tree, "expression_unit"), [unit, unit, unit, unit]);
+      assert.deepEqual(texts(tree, "generator_part"), parts);
+    } finally {
+      release(tree, parser);
+    }
+  });
+
   test("separates arithmetic operands and units without splitting generator parts", () => {
     const parser = createParser();
     const source =

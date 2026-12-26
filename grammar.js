@@ -52,6 +52,7 @@ module.exports = grammar({
     $._table_indent,
     $.dollar_variable,
     $._binary_sign,
+    $.expression_unit,
     $._error_sentinel,
   ],
 
@@ -686,8 +687,6 @@ module.exports = grammar({
 
     expression_number: ($) => token.immediate(prec(5, decimal)),
 
-    expression_unit: ($) => token.immediate(prec(5, /\[[^\x5b\]()!#$;'"\r\n]+\]/)),
-
     string: ($) =>
       choice(
         $.single_doubled_quoted_string,
@@ -768,6 +767,13 @@ function expressionContent($, fallback) {
       choice(
         $.expression_number,
         $.expression_unit,
+        // After an operator or argument separator the next sign is unary.
+        prec.right(
+          seq(
+            token.immediate(prec(5, /[-+*/^&,|<>=]/)),
+            optional(alias(token.immediate(prec(6, seq(/[+-]/, decimal))), $.expression_number)),
+          ),
+        ),
         token.immediate(prec(5, /[A-Za-z_][A-Za-z_0-9]*/)),
         token.immediate(prec(1, fallback)),
       ),

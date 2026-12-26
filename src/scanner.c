@@ -56,6 +56,7 @@ enum TokenType {
   TABLE_INDENT,
   DOLLAR_VARIABLE,
   BINARY_SIGN,
+  EXPRESSION_UNIT,
   ERROR_SENTINEL,
 };
 
@@ -1752,6 +1753,34 @@ static bool scan_dollar(
   return true;
 }
 
+// The generator lookahead and expression lexer must agree on which spaces
+// and parentheses belong to a unit, including grouped denominators.
+static bool consume_expression_unit(TSLexer *lexer) {
+  lexer->advance(lexer, false);
+  if (lexer->lookahead == ']') return false;
+  unsigned depth = 0;
+  while (lexer->lookahead) {
+    switch (lexer->lookahead) {
+      case ']':
+        if (depth) return false;
+        lexer->advance(lexer, false);
+        return true;
+      case '(':
+        depth++;
+        break;
+      case ')':
+        if (!depth) return false;
+        depth--;
+        break;
+      case '[': case '\r': case '\n': case ';': case '!':
+      case '#': case '$': case '\'': case '"':
+        return false;
+    }
+    lexer->advance(lexer, false);
+  }
+  return false;
+}
+
 static bool scan_sequence_generator_start(
   TSLexer *lexer,
   const bool *valid_symbols
@@ -1799,17 +1828,8 @@ static bool scan_sequence_generator_start(
     if (lexer->lookahead == '(') {
       return false;
     }
-    // Whitespace in a unit such as [kN m] does not separate components.
     if (lexer->lookahead == '[') {
-      lexer->advance(lexer, false);
-      while (lexer->lookahead && lexer->lookahead != ']') {
-        if (lexer->lookahead == '\r' || lexer->lookahead == '\n' ||
-            lexer->lookahead == '(' || lexer->lookahead == ')' ||
-            lexer->lookahead == ';' || lexer->lookahead == '!') return false;
-        lexer->advance(lexer, false);
-      }
-      if (!lexer->lookahead) return false;
-      lexer->advance(lexer, false);
+      if (!consume_expression_unit(lexer)) return false;
       in_component = true;
       continue;
     }
@@ -2332,6 +2352,13 @@ bool tree_sitter_sofistik_external_scanner_scan(
 
   if (valid_symbols[UNTERMINATED_INPUT_BLOCK] && !lexer->lookahead) {
     return emit_unterminated_input_block(scanner, lexer);
+  }
+
+  if (valid_symbols[EXPRESSION_UNIT] && lexer->lookahead == '[') {
+    if (!consume_expression_unit(lexer)) return false;
+    lexer->mark_end(lexer);
+    lexer->result_symbol = EXPRESSION_UNIT;
+    return true;
   }
 
   if (

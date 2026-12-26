@@ -4047,6 +4047,59 @@
               "name": "expression_unit"
             },
             {
+              "type": "PREC_RIGHT",
+              "value": 0,
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "IMMEDIATE_TOKEN",
+                    "content": {
+                      "type": "PREC",
+                      "value": 5,
+                      "content": {
+                        "type": "PATTERN",
+                        "value": "[-+*/^&,|<>=]"
+                      }
+                    }
+                  },
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "IMMEDIATE_TOKEN",
+                          "content": {
+                            "type": "PREC",
+                            "value": 6,
+                            "content": {
+                              "type": "SEQ",
+                              "members": [
+                                {
+                                  "type": "PATTERN",
+                                  "value": "[+-]"
+                                },
+                                {
+                                  "type": "PATTERN",
+                                  "value": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "named": true,
+                        "value": "expression_number"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
               "type": "IMMEDIATE_TOKEN",
               "content": {
                 "type": "PREC",
@@ -4138,6 +4191,59 @@
               "name": "expression_unit"
             },
             {
+              "type": "PREC_RIGHT",
+              "value": 0,
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "IMMEDIATE_TOKEN",
+                    "content": {
+                      "type": "PREC",
+                      "value": 5,
+                      "content": {
+                        "type": "PATTERN",
+                        "value": "[-+*/^&,|<>=]"
+                      }
+                    }
+                  },
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "IMMEDIATE_TOKEN",
+                          "content": {
+                            "type": "PREC",
+                            "value": 6,
+                            "content": {
+                              "type": "SEQ",
+                              "members": [
+                                {
+                                  "type": "PATTERN",
+                                  "value": "[+-]"
+                                },
+                                {
+                                  "type": "PATTERN",
+                                  "value": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "named": true,
+                        "value": "expression_number"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
               "type": "IMMEDIATE_TOKEN",
               "content": {
                 "type": "PREC",
@@ -4171,17 +4277,6 @@
         "content": {
           "type": "PATTERN",
           "value": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?"
-        }
-      }
-    },
-    "expression_unit": {
-      "type": "IMMEDIATE_TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 5,
-        "content": {
-          "type": "PATTERN",
-          "value": "\\[[^\\x5b\\]()!#$;'\"\\r\\n]+\\]"
         }
       }
     },
@@ -4517,6 +4612,59 @@
             {
               "type": "SYMBOL",
               "name": "expression_unit"
+            },
+            {
+              "type": "PREC_RIGHT",
+              "value": 0,
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "IMMEDIATE_TOKEN",
+                    "content": {
+                      "type": "PREC",
+                      "value": 5,
+                      "content": {
+                        "type": "PATTERN",
+                        "value": "[-+*/^&,|<>=]"
+                      }
+                    }
+                  },
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "IMMEDIATE_TOKEN",
+                          "content": {
+                            "type": "PREC",
+                            "value": 6,
+                            "content": {
+                              "type": "SEQ",
+                              "members": [
+                                {
+                                  "type": "PATTERN",
+                                  "value": "[+-]"
+                                },
+                                {
+                                  "type": "PATTERN",
+                                  "value": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "named": true,
+                        "value": "expression_number"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
+                  }
+                ]
+              }
             },
             {
               "type": "IMMEDIATE_TOKEN",
@@ -4871,6 +5019,10 @@
     {
       "type": "SYMBOL",
       "name": "_binary_sign"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "expression_unit"
     },
     {
       "type": "SYMBOL",
