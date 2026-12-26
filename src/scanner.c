@@ -55,6 +55,7 @@ enum TokenType {
   ITEM_NAME_BEFORE_ASSIGNMENT,
   TABLE_INDENT,
   DOLLAR_VARIABLE,
+  BINARY_SIGN,
   ERROR_SENTINEL,
 };
 
@@ -168,83 +169,19 @@ static bool contains_word(
   return false;
 }
 
-static bool is_ascii_digit(char character) {
+static bool is_ascii_digit(int32_t character) {
   return character >= '0' && character <= '9';
 }
 
-static bool is_number_text(const char *text) {
-  size_t index = 0;
-  if (text[index] == '+' || text[index] == '-') {
-    index++;
-  }
+static bool is_numeric_start(int32_t character) {
+  return is_ascii_digit(character) || character == '.';
+}
 
-  bool has_integer = false;
-  while (is_ascii_digit(text[index])) {
-    has_integer = true;
-    index++;
-  }
-  bool has_fraction = false;
-  if (text[index] == '.') {
-    index++;
-    while (is_ascii_digit(text[index])) {
-      has_fraction = true;
-      index++;
-    }
-  }
-  if (!has_integer && !has_fraction) {
-    return false;
-  }
-  if (text[index] == 'e' || text[index] == 'E') {
-    index++;
-    if (text[index] == '+' || text[index] == '-') {
-      index++;
-    }
-    bool has_exponent = false;
-    while (is_ascii_digit(text[index])) {
-      has_exponent = true;
-      index++;
-    }
-    if (!has_exponent) {
-      return false;
-    }
-  }
-  while (text[index] == ',') {
-    index++;
-    if (text[index] == '+' || text[index] == '-') {
-      index++;
-    }
-    bool has_list_integer = false;
-    while (is_ascii_digit(text[index])) {
-      has_list_integer = true;
-      index++;
-    }
-    bool has_list_fraction = false;
-    if (text[index] == '.') {
-      index++;
-      while (is_ascii_digit(text[index])) {
-        has_list_fraction = true;
-        index++;
-      }
-    }
-    if (!has_list_integer && !has_list_fraction) {
-      return false;
-    }
-    if (text[index] == 'e' || text[index] == 'E') {
-      index++;
-      if (text[index] == '+' || text[index] == '-') {
-        index++;
-      }
-      bool has_list_exponent = false;
-      while (is_ascii_digit(text[index])) {
-        has_list_exponent = true;
-        index++;
-      }
-      if (!has_list_exponent) {
-        return false;
-      }
-    }
-  }
-  return text[index] == '\0';
+static bool starts_calculation(int32_t first, int32_t next) {
+  if (first == '.') return is_ascii_digit(next);
+  if (first != '+' && first != '-' && first != '*' && first != '/' &&
+      first != '^' && first != '&' && first != '|') return false;
+  return is_numeric_start(next) || next == '-' || next == '+';
 }
 
 static bool is_variable_keyword(const char *word) {
@@ -814,6 +751,7 @@ static bool scan_slash_comment(TSLexer *lexer, const bool *valid_symbols) {
       return true;
     }
     if (valid_symbols[BARE_WORD]) {
+      if (starts_calculation('/', lexer->lookahead)) return false;
       while (!is_bare_value_delimiter(lexer->lookahead)) {
         lexer->advance(lexer, false);
       }
@@ -973,6 +911,9 @@ static bool scan_non_word_bare(
   }
 
   bool can_terminate_input = valid_symbols[UNTERMINATED_INPUT_BLOCK];
+  bool in_value = valid_symbols[BARE_WORD] &&
+    (!valid_symbols[IGNORED_TEXT] ||
+     scanner->command != SOFISTIK_UNKNOWN_ID || is_template_define(scanner));
   char prefix[16] = {0};
   size_t length = 0;
   bool complete_prefix = true;
@@ -1002,6 +943,20 @@ static bool scan_non_word_bare(
       complete_prefix = false;
     }
     lexer->advance(lexer, false);
+    // Let the internal lexer split arithmetic next to variables and units.
+    // Stop before scanning the rest of the chain on every operator.
+    if (in_value && length == 1 && starts_calculation(character, lexer->lookahead)) {
+      // The sign of a separate field belongs to its number. After an
+      // adjacent operand, keep subtraction and addition out of that number.
+      if (valid_symbols[BINARY_SIGN] && (character == '+' || character == '-') && !skipped_columns &&
+          !valid_symbols[TABLE_ROW_START] && is_numeric_start(lexer->lookahead)) {
+        lexer->mark_end(lexer);
+        lexer->result_symbol = BINARY_SIGN;
+        return true;
+      }
+      *defer_to_internal_lexer = true;
+      return false;
+    }
   }
   prefix[length] = '\0';
   if (!complete_prefix) {
@@ -1031,12 +986,8 @@ static bool scan_non_word_bare(
   }
 
   if (
-    valid_symbols[BARE_WORD] &&
-    (!valid_symbols[IGNORED_TEXT] ||
-     scanner->command != SOFISTIK_UNKNOWN_ID || is_template_define(scanner)) &&
-    (is_number_text(prefix) ||
-     ((prefix[0] == ':' || prefix[0] == '~' || prefix[0] == '\\') &&
-      ((prefix[1] >= 'A' && prefix[1] <= 'Z') || prefix[1] == '_')))
+    in_value && (prefix[0] == ':' || prefix[0] == '~' || prefix[0] == '\\') &&
+    ((prefix[1] >= 'A' && prefix[1] <= 'Z') || prefix[1] == '_')
   ) {
     *defer_to_internal_lexer = true;
     return false;
@@ -1325,6 +1276,14 @@ static bool scan_word(
   bool line_start_known,
   uint32_t skipped_columns
 ) {
+  // A numeric operand cannot be a schema name. Avoid looking through the
+  // entire remaining calculation each time an operator ends a number.
+  if (valid_symbols[BARE_WORD] && !valid_symbols[TABLE_ROW_START] &&
+      !valid_symbols[COMMAND_END] && !valid_symbols[IGNORED_TEXT] &&
+      is_ascii_digit(lexer->lookahead)) {
+    *defer_to_internal_lexer = true;
+    return false;
+  }
   char word[128] = {0};
   bool contextual = false;
   bool followed_by_hash = false;
@@ -1839,6 +1798,20 @@ static bool scan_sequence_generator_start(
     }
     if (lexer->lookahead == '(') {
       return false;
+    }
+    // Whitespace in a unit such as [kN m] does not separate components.
+    if (lexer->lookahead == '[') {
+      lexer->advance(lexer, false);
+      while (lexer->lookahead && lexer->lookahead != ']') {
+        if (lexer->lookahead == '\r' || lexer->lookahead == '\n' ||
+            lexer->lookahead == '(' || lexer->lookahead == ')' ||
+            lexer->lookahead == ';' || lexer->lookahead == '!') return false;
+        lexer->advance(lexer, false);
+      }
+      if (!lexer->lookahead) return false;
+      lexer->advance(lexer, false);
+      in_component = true;
+      continue;
     }
     if (lexer->lookahead == '#') {
       if (!scan_hash_variable_candidate(lexer)) {

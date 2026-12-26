@@ -44,6 +44,52 @@ function isLog(message, event) {
 }
 
 function registerParserRegressions(test, createParser) {
+  test("separates arithmetic operands and units without splitting generator parts", () => {
+    const parser = createParser();
+    const source =
+      "+PROG TEMPLATE\n" +
+      "LET#v #x/2+3.5E-3*4[mm] -156.[mm] #x>5\n" +
+      "LET#y (MAX(#a(#i+6),.5[m])+7.[mm]/8) (9[kN m])\n" +
+      "LET#g (10[mm] 11+#id2*12[mm] 1.E-2[mm])\nEND\n";
+    const tree = parser.parse(source);
+    let updated;
+    let fresh;
+    try {
+      assert.equal(tree.rootNode.hasError, false);
+      assert.deepEqual(texts(tree, "number"), ["2", "3.5E-3", "4", "-156.", "5"]);
+      assert.deepEqual(texts(tree, "expression_number"), [
+        "6",
+        ".5",
+        "7.",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "1.E-2",
+      ]);
+      assert.deepEqual(texts(tree, "expression_unit"), [
+        "[m]",
+        "[mm]",
+        "[kN m]",
+        "[mm]",
+        "[mm]",
+        "[mm]",
+      ]);
+      assert.deepEqual(texts(tree, "generator_part"), ["10[mm]", "11+#id2*12[mm]", "1.E-2[mm]"]);
+      const after = source.replace("11+#id2*12[mm]", "11.5E+2[kN/m²]");
+      editTree(tree, source, after);
+      updated = parser.parse(after, tree);
+      fresh = parser.parse(after);
+      assert.equal(updated.rootNode.hasError, false);
+      assert.deepEqual(snapshot(updated.rootNode), snapshot(fresh.rootNode));
+      assert.ok(texts(updated, "expression_number").includes("11.5E+2"));
+      assert.ok(texts(updated, "expression_unit").includes("[kN/m²]"));
+    } finally {
+      release(fresh, updated, tree, parser);
+    }
+  });
+
   test("distinguishes 2026 and 2027 commands from their items and values", () => {
     const parser = createParser();
     const tree = parser.parse(

@@ -1,3 +1,6 @@
+const decimal = /(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/;
+const signedDecimal = seq(optional(/[+-]/), decimal);
+
 module.exports = grammar({
   name: "sofistik",
 
@@ -48,6 +51,7 @@ module.exports = grammar({
     $._item_name_before_assignment,
     $._table_indent,
     $.dollar_variable,
+    $._binary_sign,
     $._error_sentinel,
   ],
 
@@ -657,7 +661,7 @@ module.exports = grammar({
     generator_part: ($) =>
       repeat1(choice($.generator_literal, $.hash_variable, $.dollar_variable, $.string)),
 
-    generator_literal: ($) => token.immediate(prec(5, /[^ \t\r\n()!#$;'"]+/)),
+    generator_literal: ($) => expressionContent($, /[^ \t\r\n()!#$;'"]/),
 
     parenthesized_expression: ($) =>
       prec(
@@ -678,7 +682,11 @@ module.exports = grammar({
         ),
       ),
 
-    parenthesized_content: ($) => token.immediate(prec(1, /[^()!#$'"\r\n]+/)),
+    parenthesized_content: ($) => expressionContent($, /[^()!#$'"\r\n]/),
+
+    expression_number: ($) => token.immediate(prec(5, decimal)),
+
+    expression_unit: ($) => token.immediate(prec(5, /\[[^\x5b\]()!#$;'"\r\n]+\]/)),
 
     string: ($) =>
       choice(
@@ -699,15 +707,9 @@ module.exports = grammar({
     unterminated_string: ($) =>
       choice($.unterminated_single_quoted_string, $.unterminated_double_quoted_string),
 
-    number_list: ($) =>
-      token(
-        prec(
-          2,
-          /[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?(?:,[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)+/,
-        ),
-      ),
+    number_list: ($) => token(prec(2, seq(signedDecimal, repeat1(seq(",", signedDecimal))))),
 
-    number: ($) => /[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/,
+    number: ($) => token(signedDecimal),
 
     hash_variable: ($) =>
       seq(field("name", $.hash_variable_name), optional(field("arguments", $.hash_arguments))),
@@ -728,7 +730,7 @@ module.exports = grammar({
         ")",
       ),
 
-    hash_argument_content: ($) => token.immediate(prec(1, /[^()!#$'"\r\n]+/)),
+    hash_argument_content: ($) => expressionContent($, /[^()!#$'"\r\n]/),
 
     formatted_value: ($) => seq(token(prec(5, "#")), field("value", $.parenthesized_expression)),
 
@@ -740,18 +742,9 @@ module.exports = grammar({
 
     expression: ($) => token(prec(6, "=")),
 
-    operator_expression: ($) =>
-      token(
-        prec(
-          4,
-          new RegExp(
-            "[^ \\t\\r\\n(),;!$'\"#@\\[\\]]+[*+\\u002d/^&|][^ \\t\\r\\n(),;!$'\"#@\\[\\]]+",
-          ),
-        ),
-      ),
+    operator_expression: ($) => choice($._binary_sign, /[-*+/^&|]/),
 
-    generic_expression: ($) =>
-      token(prec(2, /[^ \t\r\n;!$#@'"\x5b\x5d]*[<>][^ \t\r\n;!$#@'"\x5b\x5d]*/)),
+    generic_expression: ($) => /[<>]=?|<>/,
 
     punctuated_value: ($) => token(prec(2, /[:~\\][A-Za-z_][A-Za-z0-9_]*/)),
 
@@ -766,6 +759,21 @@ module.exports = grammar({
     _line_end: ($) => /\r?\n/,
   },
 });
+
+// Preserve the original content boundaries for structural consumers. Within a
+// fragment, consume identifiers whole so their digits never become numbers.
+function expressionContent($, fallback) {
+  return prec.right(
+    repeat1(
+      choice(
+        $.expression_number,
+        $.expression_unit,
+        token.immediate(prec(5, /[A-Za-z_][A-Za-z_0-9]*/)),
+        token.immediate(prec(1, fallback)),
+      ),
+    ),
+  );
+}
 
 function quotedString($, quote, contentToken) {
   return seq(

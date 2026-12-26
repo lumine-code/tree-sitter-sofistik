@@ -574,6 +574,25 @@
     }
   },
   {
+    "type": "generator_literal",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "expression_number",
+          "named": true
+        },
+        {
+          "type": "expression_unit",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "generator_part",
     "named": true,
     "fields": {},
@@ -603,7 +622,21 @@
   {
     "type": "hash_argument_content",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "expression_number",
+          "named": true
+        },
+        {
+          "type": "expression_unit",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "hash_arguments",
@@ -1044,6 +1077,11 @@
     }
   },
   {
+    "type": "operator_expression",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "orphan_else_record",
     "named": true,
     "fields": {
@@ -1182,7 +1220,21 @@
   {
     "type": "parenthesized_content",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "expression_number",
+          "named": true
+        },
+        {
+          "type": "expression_unit",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "parenthesized_expression",
@@ -2546,7 +2598,11 @@
     "named": true
   },
   {
-    "type": "generator_literal",
+    "type": "expression_number",
+    "named": true
+  },
+  {
+    "type": "expression_unit",
     "named": true
   },
   {
@@ -2599,10 +2655,6 @@
   },
   {
     "type": "number_list",
-    "named": true
-  },
-  {
-    "type": "operator_expression",
     "named": true
   },
   {

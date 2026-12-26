@@ -112,7 +112,8 @@ end
               (parenthesized_expression
                 (hash_variable
                   (hash_variable_name))
-                (parenthesized_content)))
+                (parenthesized_content
+                  (expression_number))))
             (parenthesized_expression
               (parenthesized_content)))))
       (end_record
@@ -212,12 +213,14 @@ END
                 (hash_variable
                   (hash_variable_name)
                   (hash_arguments
-                    (hash_argument_content)))))
+                    (hash_argument_content
+                      (expression_number))))))
             (formatted_value
               (parenthesized_expression
                 (hash_variable
                   (hash_variable_name))
-                (parenthesized_content)))
+                (parenthesized_content
+                  (expression_number))))
             (literal_hash)
             (bare_value))))
       (end_record
@@ -514,11 +517,14 @@ ende
           (record
             (sequence_generator
               (generator_part
-                (generator_literal))
+                (generator_literal
+                  (expression_number)))
               (generator_part
-                (generator_literal))
+                (generator_literal
+                  (expression_number)))
               (generator_part
-                (generator_literal)))
+                (generator_literal
+                  (expression_number))))
             (bare_value)
             (number)
             (item_sequence
@@ -529,13 +535,16 @@ ende
           (record
             (sequence_generator
               (generator_part
-                (generator_literal))
+                (generator_literal
+                  (expression_number)))
               (generator_part
-                (generator_literal)
+                (generator_literal
+                  (expression_number))
                 (hash_variable
                   (hash_variable_name)))
               (generator_part
-                (generator_literal))))))
+                (generator_literal
+                  (expression_number)))))))
       (end_record
         (control_keyword)))))
 
@@ -749,6 +758,7 @@ END
               (item_name)
               (hash_variable
                 (hash_variable_name))
+              (operator_expression)
               (number))))
         (command
           (command_name)

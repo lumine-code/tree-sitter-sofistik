@@ -4031,13 +4031,44 @@
       }
     },
     "generator_literal": {
-      "type": "IMMEDIATE_TOKEN",
+      "type": "PREC_RIGHT",
+      "value": 0,
       "content": {
-        "type": "PREC",
-        "value": 5,
+        "type": "REPEAT1",
         "content": {
-          "type": "PATTERN",
-          "value": "[^ \\t\\r\\n()!#$;'\"]+"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "expression_number"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "expression_unit"
+            },
+            {
+              "type": "IMMEDIATE_TOKEN",
+              "content": {
+                "type": "PREC",
+                "value": 5,
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[A-Za-z_][A-Za-z_0-9]*"
+                }
+              }
+            },
+            {
+              "type": "IMMEDIATE_TOKEN",
+              "content": {
+                "type": "PREC",
+                "value": 1,
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[^ \\t\\r\\n()!#$;'\"]"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -4091,13 +4122,66 @@
       }
     },
     "parenthesized_content": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "REPEAT1",
+        "content": {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "expression_number"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "expression_unit"
+            },
+            {
+              "type": "IMMEDIATE_TOKEN",
+              "content": {
+                "type": "PREC",
+                "value": 5,
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[A-Za-z_][A-Za-z_0-9]*"
+                }
+              }
+            },
+            {
+              "type": "IMMEDIATE_TOKEN",
+              "content": {
+                "type": "PREC",
+                "value": 1,
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[^()!#$'\"\\r\\n]"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expression_number": {
       "type": "IMMEDIATE_TOKEN",
       "content": {
         "type": "PREC",
-        "value": 1,
+        "value": 5,
         "content": {
           "type": "PATTERN",
-          "value": "[^()!#$'\"\\r\\n]+"
+          "value": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?"
+        }
+      }
+    },
+    "expression_unit": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 5,
+        "content": {
+          "type": "PATTERN",
+          "value": "\\[[^\\x5b\\]()!#$;'\"\\r\\n]+\\]"
         }
       }
     },
@@ -4257,14 +4341,89 @@
         "type": "PREC",
         "value": 2,
         "content": {
-          "type": "PATTERN",
-          "value": "[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?(?:,[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)+"
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "PATTERN",
+                      "value": "[+-]"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?"
+                }
+              ]
+            },
+            {
+              "type": "REPEAT1",
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": ","
+                  },
+                  {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "PATTERN",
+                            "value": "[+-]"
+                          },
+                          {
+                            "type": "BLANK"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "PATTERN",
+                        "value": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       }
     },
     "number": {
-      "type": "PATTERN",
-      "value": "[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?"
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[+-]"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "PATTERN",
+            "value": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?"
+          }
+        ]
+      }
     },
     "hash_variable": {
       "type": "SEQ",
@@ -4344,13 +4503,44 @@
       ]
     },
     "hash_argument_content": {
-      "type": "IMMEDIATE_TOKEN",
+      "type": "PREC_RIGHT",
+      "value": 0,
       "content": {
-        "type": "PREC",
-        "value": 1,
+        "type": "REPEAT1",
         "content": {
-          "type": "PATTERN",
-          "value": "[^()!#$'\"\\r\\n]+"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "expression_number"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "expression_unit"
+            },
+            {
+              "type": "IMMEDIATE_TOKEN",
+              "content": {
+                "type": "PREC",
+                "value": 5,
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[A-Za-z_][A-Za-z_0-9]*"
+                }
+              }
+            },
+            {
+              "type": "IMMEDIATE_TOKEN",
+              "content": {
+                "type": "PREC",
+                "value": 1,
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[^()!#$'\"\\r\\n]"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -4416,26 +4606,21 @@
       }
     },
     "operator_expression": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 4,
-        "content": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_binary_sign"
+        },
+        {
           "type": "PATTERN",
-          "value": "[^ \\t\\r\\n(),;!$'\"#@\\[\\]]+[*+\\u002d/^&|][^ \\t\\r\\n(),;!$'\"#@\\[\\]]+"
+          "value": "[-*+/^&|]"
         }
-      }
+      ]
     },
     "generic_expression": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 2,
-        "content": {
-          "type": "PATTERN",
-          "value": "[^ \\t\\r\\n;!$#@'\"\\x5b\\x5d]*[<>][^ \\t\\r\\n;!$#@'\"\\x5b\\x5d]*"
-        }
-      }
+      "type": "PATTERN",
+      "value": "[<>]=?|<>"
     },
     "punctuated_value": {
       "type": "TOKEN",
@@ -4682,6 +4867,10 @@
     {
       "type": "SYMBOL",
       "name": "dollar_variable"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_binary_sign"
     },
     {
       "type": "SYMBOL",
