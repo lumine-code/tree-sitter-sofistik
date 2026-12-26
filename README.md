@@ -36,6 +36,8 @@ parser.setLanguage(SOFiSTiK);
 const tree = parser.parse("+PROG AQUA\nHEAD Example\nEND\n");
 ```
 
+For table cells, query `(table_row value: (_) @cell)` or use `row.childrenForFieldName("value")`. The parser no longer exposes the `_value` supertype. Use concrete node types such as `(number)` and `(unit)` to select a particular kind of value across records.
+
 Select `SOFiSTiK.def` to parse `sofistik.def` configuration files:
 
 ```js

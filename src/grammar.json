@@ -1654,32 +1654,422 @@
           "name": "_table_row_start"
         },
         {
-          "type": "FIELD",
-          "name": "value",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_value"
-          }
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "value",
+              "content": {
                 "type": "SYMBOL",
-                "name": "_value_separator"
-              },
-              {
-                "type": "FIELD",
-                "name": "value",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_value"
-                }
+                "name": "_value"
               }
-            ]
-          }
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "FIELD",
+                          "name": "value",
+                          "content": {
+                            "type": "SYMBOL",
+                            "name": "_value"
+                          }
+                        },
+                        {
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "CHOICE",
+                              "members": [
+                                {
+                                  "type": "SEQ",
+                                  "members": [
+                                    {
+                                      "type": "FIELD",
+                                      "name": "value",
+                                      "content": {
+                                        "type": "SYMBOL",
+                                        "name": "_value"
+                                      }
+                                    },
+                                    {
+                                      "type": "CHOICE",
+                                      "members": [
+                                        {
+                                          "type": "CHOICE",
+                                          "members": [
+                                            {
+                                              "type": "SEQ",
+                                              "members": [
+                                                {
+                                                  "type": "FIELD",
+                                                  "name": "value",
+                                                  "content": {
+                                                    "type": "SYMBOL",
+                                                    "name": "_value"
+                                                  }
+                                                },
+                                                {
+                                                  "type": "CHOICE",
+                                                  "members": [
+                                                    {
+                                                      "type": "CHOICE",
+                                                      "members": [
+                                                        {
+                                                          "type": "SEQ",
+                                                          "members": [
+                                                            {
+                                                              "type": "FIELD",
+                                                              "name": "value",
+                                                              "content": {
+                                                                "type": "SYMBOL",
+                                                                "name": "_value"
+                                                              }
+                                                            },
+                                                            {
+                                                              "type": "CHOICE",
+                                                              "members": [
+                                                                {
+                                                                  "type": "CHOICE",
+                                                                  "members": [
+                                                                    {
+                                                                      "type": "SEQ",
+                                                                      "members": [
+                                                                        {
+                                                                          "type": "FIELD",
+                                                                          "name": "value",
+                                                                          "content": {
+                                                                            "type": "SYMBOL",
+                                                                            "name": "_value"
+                                                                          }
+                                                                        },
+                                                                        {
+                                                                          "type": "CHOICE",
+                                                                          "members": [
+                                                                            {
+                                                                              "type": "CHOICE",
+                                                                              "members": [
+                                                                                {
+                                                                                  "type": "SEQ",
+                                                                                  "members": [
+                                                                                    {
+                                                                                      "type": "FIELD",
+                                                                                      "name": "value",
+                                                                                      "content": {
+                                                                                        "type": "SYMBOL",
+                                                                                        "name": "_value"
+                                                                                      }
+                                                                                    },
+                                                                                    {
+                                                                                      "type": "CHOICE",
+                                                                                      "members": [
+                                                                                        {
+                                                                                          "type": "CHOICE",
+                                                                                          "members": [
+                                                                                            {
+                                                                                              "type": "SEQ",
+                                                                                              "members": [
+                                                                                                {
+                                                                                                  "type": "FIELD",
+                                                                                                  "name": "value",
+                                                                                                  "content": {
+                                                                                                    "type": "SYMBOL",
+                                                                                                    "name": "_value"
+                                                                                                  }
+                                                                                                },
+                                                                                                {
+                                                                                                  "type": "REPEAT",
+                                                                                                  "content": {
+                                                                                                    "type": "CHOICE",
+                                                                                                    "members": [
+                                                                                                      {
+                                                                                                        "type": "SYMBOL",
+                                                                                                        "name": "_value_separator"
+                                                                                                      },
+                                                                                                      {
+                                                                                                        "type": "FIELD",
+                                                                                                        "name": "value",
+                                                                                                        "content": {
+                                                                                                          "type": "SYMBOL",
+                                                                                                          "name": "_value"
+                                                                                                        }
+                                                                                                      }
+                                                                                                    ]
+                                                                                                  }
+                                                                                                }
+                                                                                              ]
+                                                                                            },
+                                                                                            {
+                                                                                              "type": "SEQ",
+                                                                                              "members": [
+                                                                                                {
+                                                                                                  "type": "SYMBOL",
+                                                                                                  "name": "_value_separator"
+                                                                                                },
+                                                                                                {
+                                                                                                  "type": "REPEAT",
+                                                                                                  "content": {
+                                                                                                    "type": "CHOICE",
+                                                                                                    "members": [
+                                                                                                      {
+                                                                                                        "type": "SYMBOL",
+                                                                                                        "name": "_value_separator"
+                                                                                                      },
+                                                                                                      {
+                                                                                                        "type": "FIELD",
+                                                                                                        "name": "value",
+                                                                                                        "content": {
+                                                                                                          "type": "SYMBOL",
+                                                                                                          "name": "_value"
+                                                                                                        }
+                                                                                                      }
+                                                                                                    ]
+                                                                                                  }
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        },
+                                                                                        {
+                                                                                          "type": "BLANK"
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                },
+                                                                                {
+                                                                                  "type": "SEQ",
+                                                                                  "members": [
+                                                                                    {
+                                                                                      "type": "SYMBOL",
+                                                                                      "name": "_value_separator"
+                                                                                    },
+                                                                                    {
+                                                                                      "type": "REPEAT",
+                                                                                      "content": {
+                                                                                        "type": "CHOICE",
+                                                                                        "members": [
+                                                                                          {
+                                                                                            "type": "SYMBOL",
+                                                                                            "name": "_value_separator"
+                                                                                          },
+                                                                                          {
+                                                                                            "type": "FIELD",
+                                                                                            "name": "value",
+                                                                                            "content": {
+                                                                                              "type": "SYMBOL",
+                                                                                              "name": "_value"
+                                                                                            }
+                                                                                          }
+                                                                                        ]
+                                                                                      }
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            },
+                                                                            {
+                                                                              "type": "BLANK"
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "type": "SEQ",
+                                                                      "members": [
+                                                                        {
+                                                                          "type": "SYMBOL",
+                                                                          "name": "_value_separator"
+                                                                        },
+                                                                        {
+                                                                          "type": "REPEAT",
+                                                                          "content": {
+                                                                            "type": "CHOICE",
+                                                                            "members": [
+                                                                              {
+                                                                                "type": "SYMBOL",
+                                                                                "name": "_value_separator"
+                                                                              },
+                                                                              {
+                                                                                "type": "FIELD",
+                                                                                "name": "value",
+                                                                                "content": {
+                                                                                  "type": "SYMBOL",
+                                                                                  "name": "_value"
+                                                                                }
+                                                                              }
+                                                                            ]
+                                                                          }
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "type": "BLANK"
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "type": "SEQ",
+                                                          "members": [
+                                                            {
+                                                              "type": "SYMBOL",
+                                                              "name": "_value_separator"
+                                                            },
+                                                            {
+                                                              "type": "REPEAT",
+                                                              "content": {
+                                                                "type": "CHOICE",
+                                                                "members": [
+                                                                  {
+                                                                    "type": "SYMBOL",
+                                                                    "name": "_value_separator"
+                                                                  },
+                                                                  {
+                                                                    "type": "FIELD",
+                                                                    "name": "value",
+                                                                    "content": {
+                                                                      "type": "SYMBOL",
+                                                                      "name": "_value"
+                                                                    }
+                                                                  }
+                                                                ]
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "type": "BLANK"
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "SEQ",
+                                              "members": [
+                                                {
+                                                  "type": "SYMBOL",
+                                                  "name": "_value_separator"
+                                                },
+                                                {
+                                                  "type": "REPEAT",
+                                                  "content": {
+                                                    "type": "CHOICE",
+                                                    "members": [
+                                                      {
+                                                        "type": "SYMBOL",
+                                                        "name": "_value_separator"
+                                                      },
+                                                      {
+                                                        "type": "FIELD",
+                                                        "name": "value",
+                                                        "content": {
+                                                          "type": "SYMBOL",
+                                                          "name": "_value"
+                                                        }
+                                                      }
+                                                    ]
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "BLANK"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "SEQ",
+                                  "members": [
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "_value_separator"
+                                    },
+                                    {
+                                      "type": "REPEAT",
+                                      "content": {
+                                        "type": "CHOICE",
+                                        "members": [
+                                          {
+                                            "type": "SYMBOL",
+                                            "name": "_value_separator"
+                                          },
+                                          {
+                                            "type": "FIELD",
+                                            "name": "value",
+                                            "content": {
+                                              "type": "SYMBOL",
+                                              "name": "_value"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "BLANK"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "_value_separator"
+                        },
+                        {
+                          "type": "REPEAT",
+                          "content": {
+                            "type": "CHOICE",
+                            "members": [
+                              {
+                                "type": "SYMBOL",
+                                "name": "_value_separator"
+                              },
+                              {
+                                "type": "FIELD",
+                                "name": "value",
+                                "content": {
+                                  "type": "SYMBOL",
+                                  "name": "_value"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "SYMBOL",
@@ -5030,8 +5420,6 @@
     }
   ],
   "inline": [],
-  "supertypes": [
-    "_value"
-  ],
+  "supertypes": [],
   "reserved": {}
 }

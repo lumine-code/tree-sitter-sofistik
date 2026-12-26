@@ -1,91 +1,5 @@
 [
   {
-    "type": "_value",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "at_reference",
-        "named": true
-      },
-      {
-        "type": "bare_value",
-        "named": true
-      },
-      {
-        "type": "dollar_variable",
-        "named": true
-      },
-      {
-        "type": "expression",
-        "named": true
-      },
-      {
-        "type": "formatted_value",
-        "named": true
-      },
-      {
-        "type": "generic_expression",
-        "named": true
-      },
-      {
-        "type": "hash_variable",
-        "named": true
-      },
-      {
-        "type": "invalid_at_reference",
-        "named": true
-      },
-      {
-        "type": "literal_closing_parenthesis",
-        "named": true
-      },
-      {
-        "type": "literal_hash",
-        "named": true
-      },
-      {
-        "type": "literal_opening_parenthesis",
-        "named": true
-      },
-      {
-        "type": "number",
-        "named": true
-      },
-      {
-        "type": "number_list",
-        "named": true
-      },
-      {
-        "type": "operator_expression",
-        "named": true
-      },
-      {
-        "type": "parenthesized_expression",
-        "named": true
-      },
-      {
-        "type": "punctuated_value",
-        "named": true
-      },
-      {
-        "type": "sequence_generator",
-        "named": true
-      },
-      {
-        "type": "string",
-        "named": true
-      },
-      {
-        "type": "unit",
-        "named": true
-      },
-      {
-        "type": "unterminated_string",
-        "named": true
-      }
-    ]
-  },
-  {
     "type": "apply_argument",
     "named": true,
     "fields": {},
@@ -158,7 +72,83 @@
         "required": false,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
+            "named": true
+          },
+          {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]
@@ -440,7 +430,83 @@
         "required": false,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
+            "named": true
+          },
+          {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]
@@ -466,7 +532,83 @@
         "required": false,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
+            "named": true
+          },
+          {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]
@@ -524,7 +666,83 @@
         "required": false,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
+            "named": true
+          },
+          {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]
@@ -823,7 +1041,83 @@
         "required": false,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
+            "named": true
+          },
+          {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]
@@ -849,7 +1143,11 @@
       "required": true,
       "types": [
         {
-          "type": "_value",
+          "type": "at_reference",
+          "named": true
+        },
+        {
+          "type": "bare_value",
           "named": true
         },
         {
@@ -857,7 +1155,79 @@
           "named": true
         },
         {
+          "type": "dollar_variable",
+          "named": true
+        },
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "formatted_value",
+          "named": true
+        },
+        {
+          "type": "generic_expression",
+          "named": true
+        },
+        {
+          "type": "hash_variable",
+          "named": true
+        },
+        {
+          "type": "invalid_at_reference",
+          "named": true
+        },
+        {
           "type": "item_sequence",
+          "named": true
+        },
+        {
+          "type": "literal_closing_parenthesis",
+          "named": true
+        },
+        {
+          "type": "literal_hash",
+          "named": true
+        },
+        {
+          "type": "literal_opening_parenthesis",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "number_list",
+          "named": true
+        },
+        {
+          "type": "operator_expression",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "punctuated_value",
+          "named": true
+        },
+        {
+          "type": "sequence_generator",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "unit",
+          "named": true
+        },
+        {
+          "type": "unterminated_string",
           "named": true
         }
       ]
@@ -906,7 +1276,83 @@
       "required": false,
       "types": [
         {
-          "type": "_value",
+          "type": "at_reference",
+          "named": true
+        },
+        {
+          "type": "bare_value",
+          "named": true
+        },
+        {
+          "type": "dollar_variable",
+          "named": true
+        },
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "formatted_value",
+          "named": true
+        },
+        {
+          "type": "generic_expression",
+          "named": true
+        },
+        {
+          "type": "hash_variable",
+          "named": true
+        },
+        {
+          "type": "invalid_at_reference",
+          "named": true
+        },
+        {
+          "type": "literal_closing_parenthesis",
+          "named": true
+        },
+        {
+          "type": "literal_hash",
+          "named": true
+        },
+        {
+          "type": "literal_opening_parenthesis",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "number_list",
+          "named": true
+        },
+        {
+          "type": "operator_expression",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "punctuated_value",
+          "named": true
+        },
+        {
+          "type": "sequence_generator",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "unit",
+          "named": true
+        },
+        {
+          "type": "unterminated_string",
           "named": true
         }
       ]
@@ -931,7 +1377,83 @@
         "required": false,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
+            "named": true
+          },
+          {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]
@@ -1059,7 +1581,83 @@
         "required": false,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
+            "named": true
+          },
+          {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]
@@ -1090,7 +1688,83 @@
         "required": false,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
+            "named": true
+          },
+          {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]
@@ -1116,7 +1790,83 @@
         "required": false,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
+            "named": true
+          },
+          {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]
@@ -1142,7 +1892,83 @@
         "required": false,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
+            "named": true
+          },
+          {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]
@@ -1168,7 +1994,83 @@
         "required": false,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
+            "named": true
+          },
+          {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]
@@ -1424,7 +2326,83 @@
         "required": false,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
+            "named": true
+          },
+          {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]
@@ -1497,7 +2475,83 @@
         "required": false,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
+            "named": true
+          },
+          {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]
@@ -1549,11 +2603,87 @@
         "required": false,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
+            "named": true
+          },
+          {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
             "named": true
           },
           {
             "type": "preprocessor_name",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]
@@ -1993,7 +3123,83 @@
       "required": true,
       "types": [
         {
-          "type": "_value",
+          "type": "at_reference",
+          "named": true
+        },
+        {
+          "type": "bare_value",
+          "named": true
+        },
+        {
+          "type": "dollar_variable",
+          "named": true
+        },
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "formatted_value",
+          "named": true
+        },
+        {
+          "type": "generic_expression",
+          "named": true
+        },
+        {
+          "type": "hash_variable",
+          "named": true
+        },
+        {
+          "type": "invalid_at_reference",
+          "named": true
+        },
+        {
+          "type": "literal_closing_parenthesis",
+          "named": true
+        },
+        {
+          "type": "literal_hash",
+          "named": true
+        },
+        {
+          "type": "literal_opening_parenthesis",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "number_list",
+          "named": true
+        },
+        {
+          "type": "operator_expression",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "punctuated_value",
+          "named": true
+        },
+        {
+          "type": "sequence_generator",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "unit",
+          "named": true
+        },
+        {
+          "type": "unterminated_string",
           "named": true
         }
       ]
@@ -2013,7 +3219,11 @@
       "required": false,
       "types": [
         {
-          "type": "_value",
+          "type": "at_reference",
+          "named": true
+        },
+        {
+          "type": "bare_value",
           "named": true
         },
         {
@@ -2021,7 +3231,79 @@
           "named": true
         },
         {
+          "type": "dollar_variable",
+          "named": true
+        },
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "formatted_value",
+          "named": true
+        },
+        {
+          "type": "generic_expression",
+          "named": true
+        },
+        {
+          "type": "hash_variable",
+          "named": true
+        },
+        {
+          "type": "invalid_at_reference",
+          "named": true
+        },
+        {
           "type": "item_sequence",
+          "named": true
+        },
+        {
+          "type": "literal_closing_parenthesis",
+          "named": true
+        },
+        {
+          "type": "literal_hash",
+          "named": true
+        },
+        {
+          "type": "literal_opening_parenthesis",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "number_list",
+          "named": true
+        },
+        {
+          "type": "operator_expression",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "punctuated_value",
+          "named": true
+        },
+        {
+          "type": "sequence_generator",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "unit",
+          "named": true
+        },
+        {
+          "type": "unterminated_string",
           "named": true
         }
       ]
@@ -2330,7 +3612,83 @@
         "required": true,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
+            "named": true
+          },
+          {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]
@@ -2466,7 +3824,11 @@
         "required": true,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
             "named": true
           },
           {
@@ -2474,7 +3836,79 @@
             "named": true
           },
           {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
             "type": "item_sequence",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]
@@ -2519,7 +3953,83 @@
         "required": false,
         "types": [
           {
-            "type": "_value",
+            "type": "at_reference",
+            "named": true
+          },
+          {
+            "type": "bare_value",
+            "named": true
+          },
+          {
+            "type": "dollar_variable",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "formatted_value",
+            "named": true
+          },
+          {
+            "type": "generic_expression",
+            "named": true
+          },
+          {
+            "type": "hash_variable",
+            "named": true
+          },
+          {
+            "type": "invalid_at_reference",
+            "named": true
+          },
+          {
+            "type": "literal_closing_parenthesis",
+            "named": true
+          },
+          {
+            "type": "literal_hash",
+            "named": true
+          },
+          {
+            "type": "literal_opening_parenthesis",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "number_list",
+            "named": true
+          },
+          {
+            "type": "operator_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "punctuated_value",
+            "named": true
+          },
+          {
+            "type": "sequence_generator",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unit",
+            "named": true
+          },
+          {
+            "type": "unterminated_string",
             "named": true
           }
         ]

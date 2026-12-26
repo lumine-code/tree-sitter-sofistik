@@ -58,8 +58,6 @@ module.exports = grammar({
 
   extras: ($) => [/[ \t\f\uFEFF]+/, $._mojibake_bom, $.comment],
 
-  supertypes: ($) => [$._value],
-
   rules: {
     source_file: ($) =>
       repeat(
@@ -265,13 +263,7 @@ module.exports = grammar({
     // Commit a row only after distinguishing its first value from a variable
     // statement, without consuming the word while closing the prior command.
     table_row: ($) =>
-      seq(
-        optional($._table_indent),
-        $._table_row_start,
-        field("value", $._value),
-        repeat(choice($._value_separator, field("value", $._value))),
-        $._record_end,
-      ),
+      seq(optional($._table_indent), $._table_row_start, tableCells($), $._record_end),
 
     _continued_line: ($) => seq($.continuation, $._line_end),
 
@@ -619,6 +611,8 @@ module.exports = grammar({
 
     metadata: ($) => token(seq("@", /[ \t]+[^;\r\n]*/)),
 
+    // Keep this a hidden choice. Making it a supertype retains a separate
+    // subtree for every scalar, even for simple numeric table cells.
     _value: ($) => choice($._non_bare_value, $.bare_value),
 
     _separated_value: ($) => choice($._value, $._value_separator),
@@ -787,6 +781,15 @@ function quotedString($, quote, contentToken) {
     repeat(choice($.dollar_variable, $.formatted_value, contentToken)),
     token.immediate(prec(10, quote)),
   );
+}
+
+// Store the first eight space-separated cells directly in the row. Wide
+// rows and explicit separators continue through an unrestricted tail.
+function tableCells($, remaining = 8) {
+  const cell = field("value", $._value);
+  const tail = repeat(choice($._value_separator, cell));
+  if (remaining === 1) return seq(cell, tail);
+  return seq(cell, optional(choice(tableCells($, remaining - 1), seq($._value_separator, tail))));
 }
 
 function boundedChunk(element, size = 8) {

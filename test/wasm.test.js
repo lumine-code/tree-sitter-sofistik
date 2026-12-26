@@ -74,6 +74,26 @@ test("keeps control words inside command prose as bare values", () => {
   }
 });
 
+test("queries table values by field on both sides of the compact prefix", () => {
+  const parser = new TreeSitter.Parser();
+  parser.setLanguage(language);
+  const query = new TreeSitter.Query(language, "(table_row value: (_) @cell)");
+  const tree = parser.parse(
+    "+PROG SOFIMSHC\nSPT NO X Y Z\n  1 2 3 4 5 6 7 8 9 -156.[mm]\n  2 , 3 #x .5\nEND\n",
+  );
+  try {
+    assertHealthyTree(tree, "table value fields");
+    assert.deepStrictEqual(
+      query.captures(tree.rootNode).map(({ node }) => node.text),
+      ["1", "2", "3", "4", "5", "6", "7", "8", "9", "-156.", "[mm]", "2", "3", "#x", ".5"],
+    );
+  } finally {
+    tree.delete();
+    query.delete();
+    parser.delete();
+  }
+});
+
 test("preserves heading prose and module rows across record boundaries", () => {
   const parser = new TreeSitter.Parser();
   parser.setLanguage(language);

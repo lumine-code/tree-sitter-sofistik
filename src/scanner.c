@@ -2287,6 +2287,13 @@ bool tree_sitter_sofistik_external_scanner_scan(
     do {
       lexer->advance(lexer, false);
     } while (is_horizontal_space(lexer->lookahead));
+    // A numeric cell cannot start a command. Let the row-start token own
+    // the indentation instead of retaining a second external scanner state.
+    if (valid_symbols[TABLE_ROW_START] && is_ascii_digit(lexer->lookahead)) {
+      lexer->mark_end(lexer);
+      lexer->result_symbol = TABLE_ROW_START;
+      return true;
+    }
     scanner->table_indent_column = lexer->get_column(lexer);
     lexer->mark_end(lexer);
     lexer->result_symbol = TABLE_INDENT;
@@ -2388,6 +2395,10 @@ bool tree_sitter_sofistik_external_scanner_scan(
 
   if (valid_symbols[TABLE_ROW_START]) {
     lexer->mark_end(lexer);
+    if (is_ascii_digit(lexer->lookahead)) {
+      lexer->result_symbol = TABLE_ROW_START;
+      return true;
+    }
   }
   if (valid_symbols[COMMAND_END]) {
     lexer->mark_end(lexer);

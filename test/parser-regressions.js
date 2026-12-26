@@ -1769,6 +1769,68 @@ function registerParserRegressions(test, createParser) {
     });
   }
 
+  test("bounds initial tree construction for numeric table rows", (t) => {
+    const parser = createParser();
+    const count = 128;
+    const source =
+      "+PROG SOFIMSHC\nSPT NO X Y Z\n" +
+      "  510001   12.35   0.000  -156.[mm]\n".repeat(count) +
+      "END\n";
+    let tree;
+    let reductions = 0;
+    try {
+      // Include hidden grammar nodes. Their cost is invisible in a named tree dump.
+      parser.setLogger((message) => {
+        if (isLog(message, "reduce")) reductions++;
+      });
+      tree = parser.parse(source);
+      parser.setLogger(null);
+      assert.equal(tree.rootNode.hasError, false);
+      const rows = tree.rootNode.descendantsOfType("table_row");
+      assert.equal(rows.length, count);
+      assert.deepEqual(
+        rows[0].childrenForFieldName("value").map((n) => n.text),
+        ["510001", "12.35", "0.000", "-156.", "[mm]"],
+      );
+      assert.equal(rows[0].startPosition.column, 0);
+      assert.equal(rows[0].childForFieldName("value").startPosition.column, 2);
+      assert.ok(reductions > 0 && reductions < count * 4, String(reductions));
+      t.diagnostic(reductions + " reductions for " + count + " rows");
+    } finally {
+      parser.setLogger(null);
+      release(tree, parser);
+    }
+  });
+
+  test("keeps every value across short, wide and comma-separated table rows", () => {
+    const parser = createParser();
+    const prefix = "+PROG SOFIMSHC\nSPT NO X Y Z\n";
+    try {
+      for (const width of [1, 2, 7, 8, 9, 17, 64]) {
+        const values = Array.from({ length: width }, (_, i) => String(i + 1));
+        for (const separator of [" ", " , "]) {
+          const row = "\t" + values.join(separator) + "\r\n";
+          const tree = parser.parse(prefix + row + "END\n");
+          try {
+            assert.equal(tree.rootNode.hasError, false, row);
+            const record = tree.rootNode.descendantsOfType("table_row")[0];
+            assert.equal(record.text, row);
+            const cells = record.childrenForFieldName("value");
+            assert.deepEqual(
+              cells.map((n) => n.text),
+              values,
+            );
+            assert.equal(cells.at(-1).endIndex, prefix.length + row.length - 2);
+          } finally {
+            release(tree);
+          }
+        }
+      }
+    } finally {
+      release(parser);
+    }
+  });
+
   const shapes = {
     program: ["", ""],
     "module tail": ["END\n", ""],
