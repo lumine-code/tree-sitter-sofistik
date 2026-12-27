@@ -4,6 +4,15 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      macos_runner:
+        description: macOS runner for this manual validation
+        type: choice
+        required: true
+        default: macos-latest
+        options:
+          - macos-latest
+          - macos-15-intel
   workflow_call:
 
 permissions:
@@ -23,7 +32,7 @@ jobs:
         include:
           - os: ubuntu-latest
             node: 24
-          - os: macos-latest
+          - os: ${{ inputs.macos_runner || 'macos-latest' }}
             node: 24
           - os: windows-latest
             node: 24
